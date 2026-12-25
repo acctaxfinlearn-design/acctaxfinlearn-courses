@@ -15,3 +15,6 @@ The main site is https://www.acctaxfinlearn.com/.
 5. Confirm that the live page shows the change and the new `updated` date. Push only when the page really changed: each deploy uses Netlify credits.
 
 Wording: polite, short Thai. No emoji.
+
+Owner's decisions, do not change or ask again:
+- PWA exam course (`id:'pwa'`): show only 2,500 baht. Do not add SET A 1,500 (2026-12-25).
