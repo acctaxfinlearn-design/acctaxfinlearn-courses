@@ -1,2 +1,4 @@
 [build]
   publish = "site"
+  # Skip the deploy when nothing on the page changed.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- site netlify.toml"

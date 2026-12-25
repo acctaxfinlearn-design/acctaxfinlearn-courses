@@ -10,8 +10,8 @@ The main site is https://www.acctaxfinlearn.com/.
    - New course: add an entry in the category that fits, reusing the closest icon in `site/img/`. Removed course: remove its entry.
    - A difference between the page and the main site that is not in the diff was already there. Leave it: the owner may have chosen it.
    - Unclear, or the main site contradicts itself (for example a date in the text that differs from the date field): do not guess. Ask the owner, and leave that part unpublished.
-3. Check that the script in the page still parses and every icon it names exists.
+3. Set `<meta name="updated">` in `site/index.html` to today's date. Check that the script in the page still parses and every icon it names exists.
 4. Run the check again with `--save`, then commit `site/` and `data/` together and push to `main`.
-5. Confirm that the live page shows the change.
+5. Confirm that the live page shows the change and the new `updated` date. Push only when the page really changed: each deploy uses Netlify credits.
 
 Wording: polite, short Thai. No emoji.
