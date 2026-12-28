@@ -18,3 +18,4 @@ Wording: polite, short Thai. No emoji.
 
 Owner's decisions, do not change or ask again:
 - PWA exam course (`id:'pwa'`): show only 2,500 baht. Do not add SET A 1,500 (2026-12-25).
+- SkillLane course (`id:'skilllane'`, link in `w`): sold on https://www.skilllane.com/courses/7408, not on the main site, so the check never lists it. Keep it; it is not a removed course (added at the owner's request 2026-12-28).

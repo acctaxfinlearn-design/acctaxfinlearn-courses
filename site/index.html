@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="updated" content="2026-12-25">
+<meta name="updated" content="2026-12-28">
 <title>คอร์สเรียน Acctaxfinlearn</title>
 <meta name="description" content="เลือกคอร์สบัญชีภาษีกับพี่เม่ย แล้วทักไลน์สอบถามได้เลย">
 <meta property="og:title" content="คอร์สเรียน Acctaxfinlearn">
@@ -39,7 +39,7 @@ article.on{border-color:var(--ink)}
 h3{font-size:23px;line-height:1.3;text-wrap:balance}.k{font-size:15px;color:var(--soft)}
 article>p{font-size:16px}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:5px}
-ul{padding-left:20px;font-size:16px}details a{color:inherit;display:inline-block;padding-block:10px}
+ul{padding-left:20px;font-size:16px}details a,.ext{color:inherit;display:inline-block;padding-block:10px}.ext{font-size:16px;align-self:flex-start;text-underline-offset:5px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto}
 .p{line-height:1.25}.p b{font-size:27px;background:linear-gradient(transparent 58%,var(--yel) 58%);padding-inline:3px}.p small{font-size:14px;color:var(--soft);display:block}
 .add{background:var(--ink);color:#fff;flex:none}.on .add{background:var(--pink);color:var(--ink)}
@@ -70,10 +70,11 @@ body{padding-bottom:54px}
 /* ===== แก้คอร์สและไลน์ตรงนี้ ===== */
 const LINE_ID='@acc.classroom';
 const WEB='https://www.acctaxfinlearn.com/courses/';
-// c หมวด, i ไอคอน (ชื่อไฟล์ใน img/), n ชื่อ, k รูปแบบ, d คำอธิบาย, p ราคา, o ราคาเดิม, s หมายเหตุราคา, l รายละเอียด, u ลิงก์
+// c หมวด, i ไอคอน (ชื่อไฟล์ใน img/), n ชื่อ, k รูปแบบ, d คำอธิบาย, p ราคา, o ราคาเดิม, s หมายเหตุราคา, l รายละเอียด, u ลิงก์ในเว็บหลัก, w ลิงก์เต็มของคอร์สที่อยู่เว็บอื่น
 const S=[
 {id:'biz101',c:'เจ้าของธุรกิจ',i:'c-biz101',n:'คลาสบัญชีภาษี เจ้าของธุรกิจ 101',k:'เรียนสด 2 วัน พุธ-พฤหัสบดี 20-21 ม.ค. 2570 เวลา 09:30-16:30',d:'เรียนด้วยงบจริงของบริษัทคุณ อ่านงบเป็นและวางแผนภาษีได้ รับ 10-15 ที่นั่ง',p:'12,900',o:'18,900',l:['วันที่ 1 อ่านและวิเคราะห์งบการเงินบริษัท','วันที่ 2 วางแผนภาษีและการนำเงินออกจากบริษัท','ได้ไฟล์ Owner’s Workbook','ดูแลต่อ 30 วัน รีวิว Workbook แบบ 1:1'],u:'คลาสบัญชีภาษี-เจ้าของธุรกิจ-101'},
 {id:'private',c:'เจ้าของธุรกิจ',i:'c-private',n:'คลาส Private สำหรับเจ้าของธุรกิจ',k:'เรียนสดที่รังสิต หรือผ่าน Zoom',d:'สอนตัวต่อตัวครั้งละ 1 ธุรกิจ ตั้งแต่ทำบัญชี ยื่นภาษี จนอ่านงบของตัวเองได้',p:'28,500',s:'เริ่มต้น',l:['1 วัน 28,500 บาท','2 วัน 49,500 บาท','เข้าเรียนได้ถึง 3 คนจากบริษัทเดียวกัน','คลาส 1 วันและ 2 วัน ปรึกษาฟรีต่อ 2 เดือน'],u:'คลาสเรียนบัญชีภาษี-vip-สำหรับเจ้าของธุรกิจมือใหม่-private-แบบสด'},
+{id:'skilllane',c:'เจ้าของธุรกิจ',i:'c-skilllane',n:'บัญชีภาษีสำหรับเจ้าของธุรกิจ Essential Tax for Business Owners',k:'เรียนออนไลน์บน SkillLane 3 ชม. 26 นาที ดูได้ตลอดชีพ',d:'ปูพื้นบัญชี อ่านงบ และวางแผนภาษีธุรกิจ ไม่มีพื้นฐานก็เรียนได้',p:'2,690',l:['พื้นฐานบัญชีและงบการเงิน','ภาษีเงินได้บุคคลธรรมดาและนิติบุคคล','ภาษีมูลค่าเพิ่ม และภาษีหัก ณ ที่จ่าย','ปัญหาที่เจ้าของธุรกิจต้องเจอ','มีไฟล์ประกอบการเรียนให้ดาวน์โหลด'],w:'https://www.skilllane.com/courses/7408'},
 {id:'basic',c:'นักศึกษา/เรียนบัญชี',i:'c-basic',n:'บัญชีขั้นต้น',k:'เรียนออนไลน์ 13 ชม. 20 นาที ดูได้ 1 ปี',d:'ปูพื้นฐานบัญชีให้แน่น เหมาะกับ ม.ปลาย ปวช. ปวส. และ ป.ตรี',p:'1,290',o:'1,500',l:['ฟรีหนังสือบัญชีขั้นต้น 1 เล่ม','ไฟล์แบบฝึกหัดและเฉลยทุกบท','เรียนจบได้ใบประกาศ'],u:'คอร์สเรียนออนไลน์บัญชีขั้นต้น'},
 {id:'d21',c:'นักศึกษา/เรียนบัญชี',i:'c-d21',n:'21-Day Accounting Challenge',k:'เรียนออนไลน์ 6 ชม. 30 นาที ดูได้ 1 ปี',d:'ฝึกบัญชีต่อเนื่อง 21 วัน จากงงเดบิตเครดิตจนเข้าใจ',p:'1,290',o:'1,500',l:['เรียนตอนไหนก็ได้ ซ้ำกี่ครั้งก็ได้','ฟรี PDF ประกอบการเรียน','เรียนจบรับใบประกาศออนไลน์'],u:'21-day-accounting-challenge'},
 {id:'inter1',c:'นักศึกษา/เรียนบัญชี',i:'c-inter1',n:'การบัญชีขั้นกลาง 1',k:'เรียนออนไลน์ 6 ชม. 45 นาที',d:'เรียนบัญชีฝั่งสินทรัพย์ ตั้งแต่เงินสดถึงสินทรัพย์ไม่มีตัวตน',p:'1,290',o:'1,500',l:['กรอบแนวคิดการรายงานทางการเงิน','เงินสด ลูกหนี้ ตั๋วเงินรับ','สินค้าคงเหลือ เงินลงทุน','ที่ดิน อาคาร อุปกรณ์ และสินทรัพย์ไม่มีตัวตน','ฟรีหนังสือเรียน'],u:'การบัญชีขั้นกลาง-1'},
@@ -88,7 +89,7 @@ const msg=()=>{const t=text();$('msg').textContent=t;$('send').href='https://lin
 const mark=()=>{document.querySelectorAll('article').forEach(a=>{const on=pick.has(a.dataset.id),b=a.querySelector('.add');a.classList.toggle('on',on);b.textContent=on?'เลือกแล้ว':'เลือก';b.setAttribute('aria-pressed',on)});
  $('open').textContent=pick.size?`ทักไลน์ (${pick.size} คอร์ส)`:'ทักไลน์สอบถาม';msg()};
 const draw=()=>{$('cats').innerHTML=cs.map(c=>`<button aria-pressed="${c===cat}">${c}</button>`).join('');
- $('list').innerHTML=S.filter(s=>cat===ALL||s.c===cat).map(s=>`<article data-id="${s.id}"><div class="top"><div><h3>${s.n}</h3><p class="k">${s.k}</p></div><img src="img/${s.i}.webp" alt=""></div><p>${s.d}</p><details><summary>ดูรายละเอียด</summary><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul><a href="${WEB+encodeURIComponent(s.u)}">อ่านต่อบนเว็บไซต์</a></details><div class="row"><p class="p">${s.s?`<small>${s.s}</small>`:s.o?`<small>ปกติ <s>${s.o}</s></small>`:''}<b>${s.p}</b> บาท</p><button class="add" aria-label="เลือก ${s.n}"></button></div></article>`).join('');mark()};
+ $('list').innerHTML=S.filter(s=>cat===ALL||s.c===cat).map(s=>`<article data-id="${s.id}"><div class="top"><div><h3>${s.n}</h3><p class="k">${s.k}</p></div><img src="img/${s.i}.webp" alt=""></div><p>${s.d}</p><details><summary>ดูรายละเอียด</summary><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul>${s.w?'':`<a href="${WEB+encodeURIComponent(s.u)}">อ่านต่อบนเว็บไซต์</a>`}</details>${s.w?`<a class="ext" href="${s.w}">ดูและสมัครบน SkillLane</a>`:''}<div class="row"><p class="p">${s.s?`<small>${s.s}</small>`:s.o?`<small>ปกติ <s>${s.o}</s></small>`:''}<b>${s.p}</b> บาท</p><button class="add" aria-label="เลือก ${s.n}"></button></div></article>`).join('');mark()};
 $('cats').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.textContent;const x=$('cats').scrollLeft;draw();$('cats').scrollLeft=x;[...$('cats').children].find(k=>k.textContent===cat).focus()}};
 $('list').onclick=e=>{const b=e.target.closest('.add');if(!b)return;const i=b.closest('article').dataset.id;pick.has(i)?pick.delete(i):pick.add(i);mark()};
 $('open').onclick=()=>{msg();$('dlg').showModal()};$('close').onclick=()=>$('dlg').close();
